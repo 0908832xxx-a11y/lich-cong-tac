@@ -7,29 +7,35 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Lịch công tác">
 <meta name="theme-color" content="#ff4f00">
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#e9eaec;color:#111;font:17px/1.5 "Segoe UI",system-ui,sans-serif;text-align:center}
 img{width:120px;height:120px}
 a{display:inline-block;margin-top:18px;background:#ff4f00;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:8px}
-p{color:#5b5f66;max-width:32ch;margin:12px auto 0}
+p{color:#5b5f66;max-width:34ch;margin:12px auto 0}
 </style>
 </head>
 <body>
 <main>
 <img src="icon-512.png" alt="">
 <div><a id="mo" href="#">Mở lịch công tác</a></div>
-<p id="ghi">Đang mở lịch công tác…</p>
+<p id="ghi">Để có icon ngoài màn hình chính, bấm Chia sẻ (hoặc ⋮) rồi chọn Thêm vào màn hình chính ngay tại trang này.</p>
 </main>
 <script>
-// ===== Anh dán link ứng dụng web (đuôi /exec) vào giữa hai dấu nháy dưới đây =====
+// ===== Link ứng dụng web (đuôi /exec) =====
 const LINK = 'https://script.google.com/macros/s/AKfycbxO22uiNuml9rRimSPkHQRSfTXkoaFQfmcs3gDQRx3RXb8RROy2i_vB9qO8At4XTVMurQ/exec';
-// ==================================================================================
+// ==========================================
 const ok = /^https:\/\/script\.google\.com\/(a\/[^\/]+\/)?macros\/s\/[\w-]+\/exec$/.test(LINK);
 document.getElementById('mo').href = ok ? LINK : '#';
-if (ok) location.replace(LINK);
-else document.getElementById('ghi').textContent = 'Trang chưa có link /exec. Anh mở file index.html, dán link vào dòng LINK rồi tải lại lên.';
+// Chỉ tự chuyển khi mở từ icon màn hình chính, để lúc thêm icon trang vẫn đứng yên ở đây.
+const tuIcon = window.navigator.standalone === true ||
+  window.matchMedia('(display-mode: standalone)').matches ||
+  new URLSearchParams(location.search).has('mo');
+if (!ok) document.getElementById('ghi').textContent = 'Trang chưa có link /exec.';
+else if (tuIcon) location.replace(LINK);
 </script>
 </body>
 </html>
